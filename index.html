@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA — Curated Chaos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#fff7fb;
+--pink:#ff5ea8;
+--purple:#9c6bff;
+--blue:#67b7ff;
+--yellow:#ffe66d;
+--text:#111;
+--muted:#666;
+--card:#ffffff;
+--border:rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Space Grotesk',sans-serif;
+background:linear-gradient(180deg,#fff7fb,#f7f5ff);
+color:var(--text);
+overflow-x:hidden;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:999;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font-family:'Syne',sans-serif;
+font-size:2rem;
+font-weight:800;
+letter-spacing:0.08em;
+background:linear-gradient(90deg,var(--pink),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav{
+display:flex;
+gap:28px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.hero{
+min-height:92vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:80px 8%;
+gap:50px;
+}
+
+.hero-text h1{
+font-family:'Syne',sans-serif;
+font-size:clamp(3rem,8vw,6rem);
+line-height:0.95;
+}
+
+.hero-text h1 span{
+background:linear-gradient(90deg,var(--pink),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+margin-top:28px;
+line-height:1.9;
+font-size:1.08rem;
+color:var(--muted);
+max-width:580px;
+}
+
+.hero-btns{
+display:flex;
+gap:18px;
+margin-top:34px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+border-radius:999px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,var(--pink),var(--purple));
+color:white;
+}
+
+.btn-secondary{
+background:white;
+border:1px solid var(--border);
+color:#111;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.hero-card{
+background:white;
+border-radius:28px;
+padding:22px;
+border:1px solid var(--border);
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hero-card:nth-child(1){
+transform:translateY(-25px);
+}
+
+.hero-card:nth-child(3){
+transform:translateY(25px);
+}
+
+.hero-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.hero-card h3{
+margin-top:16px;
+font-family:'Syne',sans-serif;
+font-size:1.3rem;
+}
+
+.hero-card p{
+margin-top:10px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.banner{
+margin:30px auto;
+width:90%;
+background:linear-gradient(90deg,var(--purple),var(--pink));
+color:white;
+padding:18px;
+border-radius:20px;
+text-align:center;
+font-weight:700;
+letter-spacing:0.08em;
+}
+
+.section{
+max-width:1300px;
+margin:auto;
+padding:90px 24px;
+}
+
+.section-title{
+text-align:center;
+}
+
+.section-title h2{
+font-family:'Syne',sans-serif;
+font-size:3rem;
+}
+
+.section-title p{
+margin-top:16px;
+color:var(--muted);
+}
+
+.products{
+margin-top:55px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.product{
+background:white;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 12px 35px rgba(0,0,0,0.06);
+transition:.35s;
+}
+
+.product:hover{
+transform:translateY(-10px) rotate(-1deg);
+}
+
+.product-image{
+position:relative;
+height:420px;
+overflow:hidden;
+}
+
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+cursor:pointer;
+transition:.5s;
+}
+
+.product:hover img{
+transform:scale(1.05);
+}
+
+.tag{
+position:absolute;
+top:18px;
+left:18px;
+padding:8px 14px;
+background:white;
+border-radius:999px;
+font-size:0.8rem;
+font-weight:700;
+}
+
+.product-info{
+padding:24px;
+}
+
+.category{
+font-size:0.8rem;
+text-transform:uppercase;
+letter-spacing:0.08em;
+color:var(--purple);
+font-weight:700;
+}
+
+.name{
+margin-top:12px;
+font-family:'Syne',sans-serif;
+font-size:1.7rem;
+}
+
+.desc{
+margin-top:12px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.bottom{
+margin-top:24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.price{
+font-size:1.5rem;
+font-weight:800;
+}
+
+.old{
+text-decoration:line-through;
+font-size:0.95rem;
+color:#888;
+margin-left:8px;
+}
+
+.buy{
+background:linear-gradient(135deg,var(--pink),var(--purple));
+color:white;
+padding:12px 18px;
+border-radius:999px;
+text-decoration:none;
+font-weight:700;
+}
+
+.about{
+background:white;
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+}
+
+.about-box{
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+.about-box h3{
+font-family:'Syne',sans-serif;
+font-size:2.3rem;
+}
+
+.about-box p{
+margin-top:20px;
+line-height:1.9;
+color:var(--muted);
+}
+
+footer{
+padding:40px 20px;
+text-align:center;
+color:#777;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:9999;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:3rem;
+color:white;
+cursor:pointer;
+}
+
+@media(max-width:900px){
+.hero{
+grid-template-columns:1fr;
+padding-top:40px;
+}
+
+.hero-grid{
+grid-template-columns:1fr 1fr;
+}
+
+header{
+padding:18px 20px;
+}
+
+nav{
+display:none;
+}
+}
+
+@media(max-width:600px){
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.product-image{
+height:360px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VELORA</div>
+
+<nav>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="https://wa.me/919737636109">WhatsApp</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+<h1>
+Curated<br>
+<span>Chaos.</span>
+</h1>
+
+<p>
+Aesthetic accessories inspired by internet culture, dreamy fashion, soft glam, indie energy, and collectible statement pieces.
+</p>
+
+<div class="hero-btns">
+<a href="#shop" class="btn btn-primary">Shop Now</a>
+<a href="https://wa.me/919737636109" class="btn btn-secondary">Contact</a>
+</div>
+</div>
+
+<div class="hero-grid">
+
+<div class="hero-card">
+<img src="bloom aura.jpeg">
+<h3>Soft Glam Energy</h3>
+<p>Accessories designed to make every outfit feel editorial.</p>
+</div>
+
+<div class="hero-card">
+<img src="neel pari.jpeg">
+<h3>Main Character Pieces</h3>
+<p>Statement aesthetics inspired by reels, Pinterest, and pop culture moods.</p>
+</div>
+
+<div class="hero-card">
+<img src="phoolrani.jpeg">
+<h3>Dreamy Details</h3>
+<p>Handpicked styles made for photos, parties, and late-night playlists.</p>
+</div>
+
+<div class="hero-card">
+<img src="bloom aura.jpeg">
+<h3>Internet It-Girl Vibes</h3>
+<p>Modern accessories for expressive personalities and curated looks.</p>
+</div>
+
+</div>
+
+</section>
+
+<div class="banner">
+✨ FREE SHIPPING PAN INDIA ✨
+</div>
+
+<section class="section" id="shop">
+
+<div class="section-title">
+<h2>The Drop</h2>
+<p>Trending aesthetic accessories curated for your next obsession.</p>
+</div>
+
+<div class="products">
+
+<div class="product">
+
+<div class="product-image">
+<div class="tag">TRENDING</div>
+<img src="bloom aura.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="product-info">
+<div class="category">Accessories • Handmade</div>
+<div class="name">BLOOM AURA</div>
+<div class="desc">Soft floral glam with statement charm energy.</div>
+
+<div class="bottom">
+<div class="price">₹499 <span class="old">₹699</span></div>
+<a class="buy" href="https://wa.me/919737636109?text=Hi%20I%20want%20to%20order%20BLOOM%20AURA">Buy</a>
+</div>
+</div>
+</div>
+
+<div class="product">
+
+<div class="product-image">
+<div class="tag">NEW</div>
+<img src="neel pari.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="product-info">
+<div class="category">Accessories • Handmade</div>
+<div class="name">NEEL PARI</div>
+<div class="desc">Dreamy celestial tones with Pinterest-girl aesthetics.</div>
+
+<div class="bottom">
+<div class="price">₹449 <span class="old">₹649</span></div>
+<a class="buy" href="https://wa.me/919737636109?text=Hi%20I%20want%20to%20order%20NEEL%20PARI">Buy</a>
+</div>
+</div>
+</div>
+
+<div class="product">
+
+<div class="product-image">
+<div class="tag">LIMITED</div>
+<img src="phoolrani.jpeg" onclick="openImage(this.src)">
+</div>
+
+<div class="product-info">
+<div class="category">Accessories • Handmade</div>
+<div class="name">PHOOLRANI</div>
+<div class="desc">Bold floral styling with dramatic main-character energy.</div>
+
+<div class="bottom">
+<div class="price">₹549 <span class="old">₹749</span></div>
+<a class="buy" href="https://wa.me/919737636109?text=Hi%20I%20want%20to%20order%20PHOOLRANI">Buy</a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section about" id="about">
+<div class="about-box">
+<h3>About VELORA</h3>
+
+<p>
+VELORA blends dreamy aesthetics, internet-inspired fashion culture, and expressive accessories into one playful universe.
+Designed for trendsetters, collectors, creatives, and everyone obsessed with curated vibes.
+</p>
+</div>
+</section>
+
+<footer>
+© 2026 VELORA · Aesthetic Accessories · Made for the Moodboards
+</footer>
+
+<div class="modal" id="modal">
+<span class="close" onclick="closeImage()">×</span>
+<img id="modalImg">
+</div>
+
+<script>
+function openImage(src){
+document.getElementById('modal').style.display='flex';
+document.getElementById('modalImg').src=src;
+}
+
+function closeImage(){
+document.getElementById('modal').style.display='none';
+}
+</script>
+
+</body>
+</html>
